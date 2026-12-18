@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Private Sneaky Peeky Mini Show for 수아 // 4 Months</title>
+  <style>
+    :root {
+      --bg: #0c060e;
+      --surface: rgba(28, 12, 26, 0.55);
+      --accent: #ff4d94;
+      --accent-soft: #ff85b3;
+      --rose-deep: #7a1c44;
+      --text: #fceef5;
+      --muted: #b89aad;
+      --line: rgba(255, 77, 148, 0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(ellipse at 50% 0%, #2d0d24 0%, #120714 45%, #09040a 100%);
+      color: var(--text);
+      padding: 0 0 64px;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    /* Full-width flowing header — no boxy card */
+    .hero-header {
+      text-align: center;
+      padding: 28px 18px 20px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255, 77, 148, 0.08) 0%, transparent 100%);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      text-shadow: 0 0 12px rgba(255, 77, 148, 0.45);
+      margin-bottom: 6px;
+      max-width: 680px;
+    }
+
+    .route-line {
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+    }
+
+    .timer {
+      font-size: clamp(1.5rem, 5vw, 2.2rem);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      margin-top: 6px;
+      color: #ff66a3;
+      text-shadow: 0 0 18px rgba(255, 77, 148, 0.5);
+    }
+
+    /* Seamless full-bleed theater band */
+    .theater-band {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 22px 14px 12px;
+    }
+
+    .theater-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      min-height: 300px;
+      max-height: 450px;
+      border-radius: 10px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 25% 22%, rgba(255, 77, 148, 0.22), transparent 48%),
+        radial-gradient(ellipse at 78% 35%, rgba(196, 69, 130, 0.16), transparent 50%),
+        linear-gradient(180deg, #1a0b1a 0%, #240d20 56%, #0d050c 100%);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 77, 148, 0.28);
+    }
+
+    /* Gritty film grain & vignette */
+    .theater-viewport::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      background:
+        radial-gradient(circle at center, transparent 54%, rgba(6, 2, 8, 0.68) 100%),
+        repeating-radial-gradient(circle at 17% 32%, rgba(255, 190, 220, 0.04) 0 1px, transparent 1px 3px);
+      mix-blend-mode: overlay;
+    }
+
+    .truss-bar {
+      position: absolute;
+      top: 10px;
+      left: 8%;
+      width: 84%;
+      height: 6px;
+      background: linear-gradient(90deg, #1a0f1c, #4d2942, #1a0f1c);
+      border-radius: 99px;
+      z-index: 7;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.8);
+    }
+
+    .spot-beam-left {
+      position: absolute;
+      top: 14px;
+      left: 4%;
+      width: 46%;
+      height: 94%;
+      background: linear-gradient(180deg, rgba(255, 120, 178, 0.30) 0%, rgba(255, 77, 148, 0.09) 58%, transparent 100%);
+      clip-path: polygon(24% 0%, 44% 0%, 98% 100%, 0% 100%);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .spot-beam-right {
+      position: absolute;
+      top: 14px;
+      right: 5%;
+      width: 36%;
+      height: 88%;
+      background: linear-gradient(180deg, rgba(255, 160, 205, 0.16) 0%, rgba(190, 50, 120, 0.04) 65%, transparent 100%);
+      clip-path: polygon(46% 0%, 64% 0%, 100% 100%, 0% 100%);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .string-lights {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 105px;
+      pointer-events: none;
+      z-index: 8;
+    }
+
+    /* Dark gritty magenta velvet curtains */
+    .curtain-left, .curtain-right {
+      position: absolute;
+      top: 0;
+      bottom: 24%;
+      z-index: 6;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,0.48), transparent 28%, rgba(0,0,0,0.58)),
+        repeating-linear-gradient(90deg, #2a0718 0px, #4f102c 9px, #731840 15px, #210513 24px);
+      box-shadow: inset -12px 0 24px rgba(0, 0, 0, 0.78);
+    }
+    .curtain-left { left: 0; width: 14.5%; border-bottom-right-radius: 62% 35%; }
+    .curtain-right { right: 42%; width: 11.5%; border-bottom-left-radius: 62% 35%; box-shadow: inset 12px 0 24px rgba(0,0,0,0.78); }
+
+    .curtain-valance {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 58%;
+      height: 42px;
+      z-index: 7;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.68)),
+        repeating-linear-gradient(90deg, #2a0718 0px, #52102d 13px, #7a1944 21px, #210513 32px);
+      border-bottom: 3px solid #1a040f;
+      border-radius: 0 0 26px 26px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.65);
+    }
+
+    .neon-sign {
+      position: absolute;
+      top: 21%;
+      left: 16%;
+      z-index: 8;
+      padding: 6px 12px;
+      border: 2px solid #ff5ca8;
+      border-radius: 8px;
+      background: rgba(18, 6, 16, 0.85);
+      color: #ff85c0;
+      font-size: clamp(9px, 1.9vw, 12px);
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-align: center;
+      line-height: 1.25;
+      box-shadow: 0 0 16px rgba(255, 77, 148, 0.55), inset 0 0 10px rgba(255, 77, 148, 0.25);
+      text-shadow: 0 0 8px rgba(255, 77, 148, 0.8);
+    }
+
+    .vip-plaque {
+      position: absolute;
+      top: 21%;
+      right: 9%;
+      z-index: 7;
+      background: linear-gradient(180deg, #f3d6e4, #cfa3b9);
+      color: #2b0f1e;
+      border: 2px solid #7d3657;
+      border-radius: 6px;
+      padding: 5px 10px;
+      text-align: center;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.65);
+      transform: rotate(2deg);
+    }
+    .vip-plaque .big { font-size: clamp(11px, 2.1vw, 14px); font-weight: 900; line-height: 1.1; }
+    .vip-plaque .small { font-size: 9px; font-weight: 800; color: #9c1f52; }
+
+    .stage-floor {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 58%;
+      height: 29%;
+      background:
+        repeating-linear-gradient(90deg, transparent 0 36px, rgba(24, 8, 18, 0.68) 37px 39px),
+        repeating-linear-gradient(180deg, rgba(255,190,220,0.04) 0 2px, transparent 2px 14px),
+        linear-gradient(180deg, #5c2a42 0%, #3b182a 62%, #210d17 100%);
+      border-top: 4px solid #a84f78;
+      border-right: 4px solid #1f0a15;
+      box-shadow: 12px -8px 26px rgba(0,0,0,0.75);
+      z-index: 4;
+    }
+
+    .audience-floor {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 44%;
+      height: 36%;
+      background: linear-gradient(180deg, #1b0a18 0%, #0a0309 100%);
+      z-index: 2;
+    }
+
+    .props-svg {
+      position: absolute;
+      bottom: 1%;
+      left: 1%;
+      width: 57%;
+      height: 54%;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .seats-grid-svg {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 44%;
+      height: 52%;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    /* PERFORMER (YOU) */
+    .performer {
+      position: absolute;
+      bottom: 10%;
+      left: 10.5%;
+      width: 148px;
+      height: 186px;
+      z-index: 9;
+      transform-origin: bottom center;
+      cursor: pointer;
+    }
+
+    .playing .performer { animation: sway 2.4s ease-in-out infinite; }
+    @keyframes sway {
+      0%, 100% { transform: rotate(-1.4deg); }
+      50% { transform: rotate(1.9deg); }
+    }
+
+    .guitar-string {
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 0.85;
+    }
+    .playing .guitar-string {
+      animation: vibrate 0.14s ease-in-out infinite alternate;
+    }
+    .playing .guitar-string:nth-child(2) { animation-delay: 0.02s; }
+    .playing .guitar-string:nth-child(3) { animation-delay: 0.04s; }
+    .playing .guitar-string:nth-child(4) { animation-delay: 0.06s; }
+    .playing .guitar-string:nth-child(5) { animation-delay: 0.08s; }
+    .playing .guitar-string:nth-child(6) { animation-delay: 0.10s; }
+
+    @keyframes vibrate {
+      0% { transform: translateY(-0.9px); stroke: #ffcce5; }
+      100% { transform: translateY(0.9px); stroke: #ff85b3; }
+    }
+
+    /* SEATED VIP #1 (HER) */
+    .vip-audience {
+      position: absolute;
+      bottom: 4.2%;
+      right: 13.8%;
+      width: 106px;
+      height: 152px;
+      z-index: 10;
+      transform-origin: bottom center;
+      cursor: pointer;
+    }
+
+    .playing .vip-audience { animation: bob 0.9s ease-in-out infinite; }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .head-circle {
+      position: absolute;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid #ffd6e7;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.85), 0 0 12px rgba(255, 77, 148, 0.35);
+      background: #231222;
+      z-index: 12;
+      transition: transform 0.15s ease;
+    }
+
+    .head-circle canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    .me-head-wrap {
+      width: 74px;
+      height: 74px;
+      top: 4px;
+      left: 19px;
+      transform: rotate(4deg);
+    }
+
+    .her-head-wrap {
+      width: 66px;
+      height: 66px;
+      top: 4px;
+      left: 20px;
+      filter: contrast(1.18) saturate(1.12) brightness(1.06);
+    }
+
+    .pop-pulse { transform: scale(1.18) !important; }
+
+    .hidden-src {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+      left: -9999px;
+    }
+
+    .stage-caption {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 12px;
+      min-height: 20px;
+    }
+
+    /* Open, flowing editorial sections — NO boxed square grid */
+    .flow-section {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 28px 20px 8px;
+    }
+
+    .section-divider {
+      border: none;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--line), transparent);
+      margin: 26px auto 0;
+      max-width: 720px;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      color: var(--accent-soft);
+      margin-bottom: 12px;
+    }
+
+    .main-video {
+      width: 100%;
+      border-radius: 10px;
+      background: #000;
+      max-height: 380px;
+      display: block;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 77, 148, 0.25);
+    }
+
+    .video-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    /* Open letter flow — no square box or cramped scroll */
+    .note-text {
+      font-size: 1rem;
+      color: #f5e6ee;
+      white-space: pre-line;
+      letter-spacing: 0.1px;
+    }
+
+    .heart-pop {
+      position: fixed;
+      font-size: 24px;
+      pointer-events: none;
+      animation: floatUp 1.15s ease-out forwards;
+      z-index: 999;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-82px) scale(1.35); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Open Flowing Header -->
+  <header class="hero-header">
+    <div class="badge">ULTRA MEGA HYPER SUPER EXCLUSIVE Sneaky Peeky Mini Caca Show for 초니 • 4 Months (mashigetda)</div>
+    <div class="route-line">Costa Rica ⇄ China</div>
+    <div class="timer" id="counter">Loading...</div>
+  </header>
+
+  <!-- 2. Gritty Pink Theater Band -->
+  <section class="theater-band">
+    <div class="theater-viewport" id="stageScene">
+      <div class="truss-bar"></div>
+      <div class="spot-beam-left"></div>
+      <div class="spot-beam-right"></div>
+
+      <svg class="string-lights" viewBox="0 0 600 100" preserveAspectRatio="none">
+        <path d="M0,18 Q120,62 240,26 T480,38 Q540,56 600,20" fill="none" stroke="rgba(255,140,195,0.45)" stroke-width="1.5"/>
+        <circle cx="58" cy="36" r="3.5" fill="#ff85c0"/>
+        <circle cx="115" cy="46" r="3.5" fill="#ff4d94"/>
+        <circle cx="176" cy="42" r="3.5" fill="#ff85c0"/>
+        <circle cx="242" cy="27" r="3.5" fill="#ff4d94"/>
+        <circle cx="315" cy="40" r="3.5" fill="#ff85c0"/>
+        <circle cx="390" cy="44" r="3.5" fill="#ff4d94"/>
+        <circle cx="468" cy="38" r="3.5" fill="#ff85c0"/>
+        <circle cx="540" cy="44" r="3.5" fill="#ff4d94"/>
+      </svg>
+
+      <div class="curtain-valance"></div>
+      <div class="curtain-left"></div>
+      <div class="curtain-right"></div>
+
+      <div class="neon-sign">CAPACITY: 1 / 1<br>(SOLD OUT)</div>
+      <div class="vip-plaque">
+        <div class="big">VIP #1</div>
+        <div class="small">(ONLY YOU AGI) ♥</div>
+      </div>
+
+      <div class="stage-floor"></div>
+      <div class="audience-floor"></div>
+
+      <!-- Stage Gear & Cable -->
+      <svg class="props-svg" viewBox="0 0 360 180" preserveAspectRatio="xMidYMax meet">
+        <line x1="255" y1="32" x2="255" y2="132" stroke="#221322" stroke-width="4.5" stroke-linecap="round"/>
+        <line x1="236" y1="135" x2="274" y2="135" stroke="#221322" stroke-width="4.5" stroke-linecap="round"/>
+        <rect x="249" y="18" width="12" height="19" rx="6" fill="#592e4b" stroke="#160a14" stroke-width="1.5"/>
+        <path d="M126,98 C64,122 36,150 58,163 C74,172 38,176 22,165" fill="none" stroke="#120912" stroke-width="3.2"/>
+        <polygon points="8,154 44,143 59,164 23,176" fill="#2b1426" stroke="#5c2c4c" stroke-width="2"/>
+        <circle cx="33" cy="160" r="8" fill="#120810" stroke="#8c426c" stroke-width="1.5"/>
+      </svg>
+
+      <!-- Clean, Aligned 3-Row Theater Seats -->
+      <svg class="seats-grid-svg" viewBox="0 0 350 200" preserveAspectRatio="xMidYMax meet">
+        <defs>
+          <linearGradient id="seatBack" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#692647"/>
+            <stop offset="100%" stop-color="#331021"/>
+          </linearGradient>
+          <linearGradient id="seatFront" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#8a335d"/>
+            <stop offset="100%" stop-color="#45152c"/>
+          </linearGradient>
+        </defs>
+
+        <g transform="translate(10, 24)">
+          <rect x="0" y="0" width="52" height="36" rx="8" fill="url(#seatBack)" stroke="#1b0913" stroke-width="1.8"/>
+          <rect x="66" y="0" width="52" height="36" rx="8" fill="url(#seatBack)" stroke="#1b0913" stroke-width="1.8"/>
+          <rect x="132" y="0" width="52" height="36" rx="8" fill="url(#seatBack)" stroke="#1b0913" stroke-width="1.8"/>
+          <rect x="198" y="0" width="52" height="36" rx="8" fill="url(#seatBack)" stroke="#1b0913" stroke-width="1.8"/>
+          <rect x="264" y="0" width="52" height="36" rx="8" fill="url(#seatBack)" stroke="#1b0913" stroke-width="1.8"/>
+        </g>
+
+        <g transform="translate(6, 78)">
+          <rect x="0" y="0" width="56" height="42" rx="9" fill="url(#seatFront)" stroke="#1b0913" stroke-width="2"/>
+          <rect x="69" y="0" width="56" height="42" rx="9" fill="url(#seatFront)" stroke="#1b0913" stroke-width="2"/>
+          <rect x="138" y="0" width="56" height="42" rx="9" fill="url(#seatFront)" stroke="#1b0913" stroke-width="2"/>
+          <rect x="207" y="0" width="56" height="42" rx="9" fill="url(#seatFront)" stroke="#1b0913" stroke-width="2"/>
+          <rect x="276" y="0" width="56" height="42" rx="9" fill="url(#seatFront)" stroke="#1b0913" stroke-width="2"/>
+        </g>
+
+        <g transform="translate(4, 140)">
+          <rect x="0" y="0" width="60" height="48" rx="10" fill="url(#seatFront)" stroke="#1b0913" stroke-width="2.2"/>
+          <rect x="72" y="0" width="60" height="48" rx="10" fill="url(#seatFront)" stroke="#1b0913" stroke-width="2.2"/>
+          <rect x="216" y="0" width="60" height="48" rx="10" fill="url(#seatFront)" stroke="#1b0913" stroke-width="2.2"/>
+          <rect x="282" y="0" width="60" height="48" rx="10" fill="url(#seatFront)" stroke="#1b0913" stroke-width="2.2"/>
+        </g>
+      </svg>
+
+      <!-- YOU ON STAGE -->
+      <div class="performer" id="meTap" role="button" tabindex="0" aria-label="Tap Marcelo">
+        <div class="head-circle me-head-wrap" id="meHeadWrap">
+          <canvas id="meCanvas" width="148" height="148"></canvas>
+        </div>
+        <svg viewBox="0 0 148 186" width="148" height="186">
+          <defs>
+            <radialGradient id="sunburstBody" cx="55%" cy="55%" r="60%">
+              <stop offset="0%" stop-color="#f0a23b"/>
+              <stop offset="52%" stop-color="#b85819"/>
+              <stop offset="100%" stop-color="#2c1208"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="56" cy="124" rx="26" ry="6" fill="#4f2338" stroke="#210d17" stroke-width="2.5"/>
+          <line x1="41" y1="129" x2="33" y2="180" stroke="#361626" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="71" y1="129" x2="79" y2="180" stroke="#361626" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="38" y1="155" x2="74" y2="155" stroke="#361626" stroke-width="3.5"/>
+          <path d="M56,118 L84,133 L81,174" fill="none" stroke="#2c3e59" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M49,118 L67,135 L63,177" fill="none" stroke="#1e2c40" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="63" cy="179" rx="9" ry="4.5" fill="#18121a"/>
+          <ellipse cx="82" cy="176" rx="9" ry="4.5" fill="#18121a"/>
+          <path d="M39,72 Q56,65 73,72 L70,120 L42,120 Z" fill="#211826" stroke="#110b14" stroke-width="2.2"/>
+          <g transform="rotate(-14 66 111)">
+            <path d="M38,108 C38,94 56,92 67,100 C78,94 96,97 96,111 C96,125 78,128 67,121 C56,128 38,125 38,108 Z" fill="url(#sunburstBody)" stroke="#1d0b05" stroke-width="2.4"/>
+            <circle cx="71" cy="111" r="8.5" fill="#180b06" stroke="#d9b478" stroke-width="1.6"/>
+            <rect x="85" y="106" width="5.5" height="11" rx="1.5" fill="#241108"/>
+            <rect x="78" y="107.5" width="58" height="7" rx="2" fill="#29170d"/>
+            <rect x="132" y="105.5" width="12" height="11" rx="2.5" fill="#1c0e07"/>
+            <g stroke="#e8dcc4" stroke-width="0.9" fill="none">
+              <line class="guitar-string" x1="71" y1="108.4" x2="136" y2="108.4"/>
+              <line class="guitar-string" x1="71" y1="109.3" x2="136" y2="109.3"/>
+              <line class="guitar-string" x1="71" y1="110.2" x2="136" y2="110.2"/>
+              <line class="guitar-string" x1="71" y1="111.1" x2="136" y2="111.1"/>
+              <line class="guitar-string" x1="71" y1="112.0" x2="136" y2="112.0"/>
+              <line class="guitar-string" x1="71" y1="112.9" x2="136" y2="112.9"/>
+            </g>
+          </g>
+          <path d="M45,80 Q42,98 56,108" fill="none" stroke="#18121c" stroke-width="7.5" stroke-linecap="round"/>
+          <path d="M69,80 Q88,90 103,97" fill="none" stroke="#18121c" stroke-width="7.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <!-- SEATED VIP #1 (HER) -->
+      <div class="vip-audience" id="herTap" role="button" tabindex="0" aria-label="Tap Su-a for applause">
+        <div class="head-circle her-head-wrap" id="herHeadWrap">
+          <canvas id="herCanvas" width="132" height="132"></canvas>
+        </div>
+        <svg viewBox="0 0 106 152" width="106" height="152">
+          <rect x="14" y="54" width="78" height="62" rx="13" fill="#6b2647" stroke="#240b17" stroke-width="2.5"/>
+          <path d="M40,108 L36,140 L50,144" fill="none" stroke="#231826" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M64,108 L68,140 L82,144" fill="none" stroke="#1b121e" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M34,64 Q52,57 70,64 L73,110 L31,110 Z" fill="#ff94c2" stroke="#8c2e56" stroke-width="2.2"/>
+          <path d="M35,74 Q21,94 25,108" fill="none" stroke="#ff94c2" stroke-width="8" stroke-linecap="round"/>
+          <path d="M69,74 Q83,94 79,108" fill="none" stroke="#ff94c2" stroke-width="8" stroke-linecap="round"/>
+          <rect x="10" y="102" width="86" height="22" rx="8" fill="#8f3660" stroke="#2b0f1c" stroke-width="2.5"/>
+          <rect x="8" y="92" width="18" height="44" rx="6" fill="#7a2c51" stroke="#240c17" stroke-width="2"/>
+          <rect x="80" y="92" width="18" height="44" rx="6" fill="#7a2c51" stroke="#240c17" stroke-width="2"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="stage-caption" id="stageStatus">Hit play below (1:23) &amp; tap either face for applause &amp; sound ♥</div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- 3. Flowing Video Section -->
+  <section class="flow-section">
+    <h2 class="section-label">Caca Sneakie Peekie (1:23)</h2>
+    <video id="mainVid" class="main-video" controls playsinline preload="auto">
+      <source src="cover.mp4" type="video/mp4" />
+      Your browser does not support video.
+    </video>
+    <p class="video-note">
+      I recorded this snippet before the annoying ahh neighbor/s could yap about it 😭😭. Full live version tonight.
+    </p>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- 4. Open Flowing Letter Section -->
+  <section class="flow-section">
+    <h2 class="section-label">For The Only Audience in My Life</h2>
+    <p class="note-text">Happy 4 months my baby I love youuuuu
+
+I was considering how much this song meant for you when you were 12 so I decided to learn it sort of at the last minute but it does pay off as a gesture!!! I love this song and it reminds me of you so much even tho I hadnt listened it to it in a while before we brought it up recently while talking, also playing and singing can be awkward here because of annoying niggas being around outside, not being home alone too 😩 haha and also im bashful about being too loud but I try my best! So heres this snippet. I also dedicate this song to your 12 year old self baby all your versions deserve the best my love.  Full thing coming up  😉 gotta keep it teasy.
+
+And thank you a lot for accompanying me during these 4 months, I always thank you because what we have weaved with our feelings is something that doesnt repeat twice, I love experiencing you everytime I wake up and you say good morning to me so sweetly and you kiss me through the distance and do your routine, youve really integrated me into your daily life whether you are having dinner with your family or you are just interacting with them I am there and it makes me feel a crucial part of what makes you you and shows me that you hold me so dear. 
+I AM SO HEAD OVER HEELS FOR MY BABYYY, I know the plan to come here in nov/dec fell through because of budget reasons and also 아빠's requirement and that was hard on us and looking at the logistical scheme was kinda scary and daunting but those months may be gone but we'll  never be, I need to bring this to mind for you always and we will get many more months to live out our fantasies desires and wishes together our lives will be so long I have no reason to think otherwise and we can take it one step at a time, what I mean by this is that we dont have to rush or be overly stressed because of rigid deadlines, we get this done at a healthy manageable pace baby, there is no infinite waiting room for us to be able to hold hands and kiss each other when that finish line we both have will be crossed in no time with steady effort and care. 
+
+I would also love to play more with you and watch entertainment with you baby, I love it when we play roblox games, rummikub and  watch movies/shows/videos!! I also want us to explore each other as people such as asking interesting and important questions and just get into fun topics that we both would enjoy talking about, even though specific things dont come to mind often for me hehhehe, I am happy that we'll get to do these things furtherly with the time we have together.
+
+I will grow with you, darling, I promise you that, all the way to hell, all the way to heaven from hell and back, I dont need a scoreboard of past firshand experiences with a bunch of immature people to recognize that you are the girl I will settle down with and the girl I will get to explore eagerly along the road and the one I will get excited over all the time and the one who makes me feel so loved and cared for, the one whose heart just syncs up with my in so much harmony, the one who's so in for the long haul with me, the one I have to always appreciate because she undoubtedly deserves that and I just do it out of my heart's own natural pulse and even if I hypothetically were the person to have jumped into romantic situations before, I would've still chose you if I had the chance, for me it doesnt take much emotional awareness and maturity to see how valuable you are among everything, I am in love with you, you stand out preciously, cutie. You make everything be meaningful and worth it, that feeling is priceless and something I will always be in debt for.. 
+
+Also, oh my FUCKING GOD I CANNOT BELIEVE THIS MONTH WE GOT TO SEE EACH OTHER "THAT" WAY 😭😭 YOU ARE SO FUCKONG HOT I CANT TAKE YOUR KITTY OFF MY MIND ITS DAMNNN PERFECT BABY I WANT YOU it was practically an accident that escalated into something euphoric but still, even though I desired to approach your intimate side in person to live up to its importance with my unclothed desired and tenderness, it doesnt make it any less special because ITS US and we love and trust each other so much and when we have that moment together in person it will obviously still be a huge first for both of us and totally different  from anything, and even after that, everytime our bodies come together, it will be the most special union there could be: 초니 & 까까 ❤️. Whether we do it quick, rough, gentle or passionately. As a matter of fact, everytime we please each other together, it is a testament to our love and trust. I love you 수아
+
+Hope you liking this private mini caca show 👅 only for my yeobo</p>
+  </section>
+
+  <video id="herBobSrc" class="hidden-src" src="her-bob.mp4" muted loop playsinline preload="auto"></video>
+
+  <script>
+    const startDate = new Date("2026-08-18T00:00:00");
+    function updateCounter() {
+      const now = new Date();
+      const diff = Math.max(0, now - startDate);
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff / 3600000) % 24);
+      const m = Math.floor((diff / 60000) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById("counter").textContent = `${d}d ${h}h ${m}m ${s}s`;
+    }
+    setInterval(updateCounter, 1000);
+    updateCounter();
+
+    // Built-in Web Audio API sounds (no external mp3 needed)
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playApplauseSound() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      // Layer 10 quick filtered noise bursts to mimic claps/applause
+      for (let i = 0; i < 10; i++) {
+        const delay = i * 0.055 + Math.random() * 0.03;
+        const duration = 0.08 + Math.random() * 0.04;
+        const bufferSize = Math.floor(ctx.sampleRate * duration);
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let j = 0; j < bufferSize; j++) {
+          data[j] = (Math.random() * 2 - 1) * Math.pow(1 - j / bufferSize, 2.2);
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.value = 1100 + Math.random() * 650;
+        filter.Q.value = 1.6;
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.22 + Math.random() * 0.1, now + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + delay + duration);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        noise.start(now + delay);
+      }
+    }
+
+    function playGuitarStrum() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      // Warm major chord arpeggio strum
+      const notes = [196.0, 246.94, 293.66, 392.0, 493.88];
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now + i * 0.035);
+        gain.gain.setValueAtTime(0.001, now + i * 0.035);
+        gain.gain.linearRampToValueAtTime(0.1, now + i * 0.035 + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.035 + 0.55);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.035);
+        osc.stop(now + i * 0.035 + 0.58);
+      });
+    }
+
+    const mainVid = document.getElementById("mainVid");
+    const herBobSrc = document.getElementById("herBobSrc");
+    const meCanvas = document.getElementById("meCanvas");
+    const herCanvas = document.getElementById("herCanvas");
+    const meCtx = meCanvas.getContext("2d");
+    const herCtx = herCanvas.getContext("2d");
+    const stageScene = document.getElementById("stageScene");
+    const stageStatus = document.getElementById("stageStatus");
+
+    function drawFace(video, ctx, size, zoom, xRatio, yOffsetRatio) {
+      if (!video || video.readyState < 2 || !video.videoWidth) return;
+      const vw = video.videoWidth;
+      const vh = video.videoHeight;
+      const base = Math.min(vw, vh) / zoom;
+      const sx = Math.max(0, Math.min(vw - base, vw * xRatio - base * 0.5));
+      const sy = Math.max(0, Math.min(vh - base, vh * yOffsetRatio - base * 0.42));
+      ctx.clearRect(0, 0, size, size);
+      ctx.drawImage(video, sx, sy, base, base, 0, 0, size, size);
+    }
+
+    function renderHeads() {
+      drawFace(mainVid, meCtx, meCanvas.width, 1.18, 0.54, 0.62);
+      drawFace(herBobSrc, herCtx, herCanvas.width, 1.09, 1.09, 0.45);
+    }
+
+    mainVid.addEventListener("loadeddata", () => {
+      if (mainVid.currentTime === 0) mainVid.currentTime = 0.4;
+      renderHeads();
+    });
+    mainVid.addEventListener("seeked", renderHeads);
+    herBobSrc.addEventListener("loadeddata", renderHeads);
+
+    let rafId = null;
+    function loopRender() {
+      renderHeads();
+      if (!mainVid.paused && !mainVid.ended) {
+        rafId = requestAnimationFrame(loopRender);
+      }
+    }
+
+    function syncPlay() {
+      stageScene.classList.add("playing");
+      herBobSrc.play().catch(() => {});
+      stageStatus.textContent = "Now playing live for VIP #1 ♥";
+      cancelAnimationFrame(rafId);
+      loopRender();
+    }
+
+    function syncPause() {
+      stageScene.classList.remove("playing");
+      herBobSrc.pause();
+      cancelAnimationFrame(rafId);
+      renderHeads();
+    }
+
+    mainVid.addEventListener("play", syncPlay);
+    mainVid.addEventListener("pause", syncPause);
+    mainVid.addEventListener("ended", () => {
+      syncPause();
+      herBobSrc.currentTime = 0;
+      renderHeads();
+      stageStatus.textContent = "Encore? Hit play again (or wait for the full live show tonight) ♥";
+    });
+
+    function spawnPop(clientX, clientY, wrapEl, message) {
+      if (wrapEl) {
+        wrapEl.classList.remove("pop-pulse");
+        void wrapEl.offsetWidth;
+        wrapEl.classList.add("pop-pulse");
+      }
+      const icons = ["♥", "♪", "★", "♫"];
+      const x = clientX || window.innerWidth * 0.5;
+      const y = clientY || window.innerHeight * 0.4;
+      for (let i = 0; i < 5; i++) {
+        const el = document.createElement("div");
+        el.className = "heart-pop";
+        el.textContent = icons[i % icons.length];
+        el.style.left = (x + (Math.random() * 56 - 28)) + "px";
+        el.style.top = (y - 12) + "px";
+        el.style.color = i % 2 === 0 ? "#ff66a3" : "#ffcce5";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1150);
+      }
+      if (message) stageStatus.textContent = message;
+    }
+
+    document.getElementById("herTap").addEventListener("pointerdown", (e) => {
+      playApplauseSound();
+      spawnPop(e.clientX, e.clientY, document.getElementById("herHeadWrap"), "VIP #1 sent applause ♥");
+    });
+
+    document.getElementById("meTap").addEventListener("pointerdown", (e) => {
+      playGuitarStrum();
+      spawnPop(e.clientX, e.clientY, document.getElementById("meHeadWrap"), "Stage check: singing for 수아 ♪");
+    });
+  </script>
+</body>
+</html>
